@@ -102,10 +102,10 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
 
   const handleAddToCart = (productId: number) => {
     if (!productId) return;
-    const prod = products.find(product => product.id === productId);
-    if (!prod) return;
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
 
-    if (prod.soLuongTon <= 0) {
+    if (product.soLuongTon <= 0) {
       alert('Sản phẩm này đã hết hàng trong kho!');
       return;
     }
@@ -118,15 +118,15 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
           : item
         );
       }
-      return [...prev, { sanPhamId: productId, soLuong: 1, sanPham: prod }];
+      return [...prev, { sanPhamId: productId, soLuong: 1, sanPham: product }];
     });
   };
 
   const handleChangeQty = (productId: number, qty: number) => {
     if (qty < 1) return;
-    const prod = products.find(product => product.id === productId);
-    if (prod && qty > prod.soLuongTon) {
-      alert(`Chỉ còn ${prod.soLuongTon} sản phẩm trong kho!`);
+    const product = products.find(p => p.id === productId);
+    if (product && qty > product.soLuongTon) {
+      alert(`Chỉ còn ${product.soLuongTon} sản phẩm trong kho!`);
       return;
     }
 
