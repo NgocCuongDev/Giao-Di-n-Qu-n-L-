@@ -1,0 +1,30 @@
+.warehouse-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Typography Utilities used in warehouse table */
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.gap-2 {
+  gap: 8px;
+}

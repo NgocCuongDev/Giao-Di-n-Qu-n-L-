@@ -1,0 +1,48 @@
+.type-toggle-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.type-toggle {
+  display: flex;
+  background: var(--bg-secondary);
+  padding: 4px;
+  border-radius: 12px;
+  width: 100%;
+  border: 1px solid var(--border-color);
+}
+
+.toggle-item {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.toggle-item.active {
+  background: var(--bg-primary);
+  color: var(--accent-primary);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Modal sizing and common parts are usually inherited from common styles */
+/* but we can add specific ones here if needed */
+
+.text-2xl {
+  font-size: 1.5rem;
+}
+
+.text-danger {
+  color: #ef4444;
+}
+
+.text-success {
+  color: #10b981;
+}

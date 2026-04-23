@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>frontend</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="error-log" style="color: red; background: #fee; padding: 20px; font-family: monospace; white-space: pre-wrap; display: none;"></div>
+    <script>
+      window.addEventListener('error', function(event) {
+        var log = document.getElementById('error-log');
+        log.style.display = 'block';
+        log.innerHTML += 'Error: ' + event.message + '\n at ' + event.filename + ':' + event.lineno + '\n\n';
+      });
+      window.addEventListener('unhandledrejection', function(event) {
+        var log = document.getElementById('error-log');
+        log.style.display = 'block';
+        log.innerHTML += 'Unhandled Promise Rejection: ' + event.reason + '\n\n';
+      });
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

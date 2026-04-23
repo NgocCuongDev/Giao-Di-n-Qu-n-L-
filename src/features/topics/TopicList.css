@@ -1,0 +1,35 @@
+/* Topic Standard Layout */
+.topic-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Cleanup: Removing the restrictive max-width and centering logic that caused the "clumped" look */
+
+.table-container {
+  width: 100%;
+}
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-icon-danger {
+  color: var(--danger);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.btn-icon-danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--danger);
+}
