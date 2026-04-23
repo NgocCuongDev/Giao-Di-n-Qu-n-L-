@@ -20,15 +20,15 @@ interface OrderModalProps {
 
 const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) => {
   const { user } = useAuth();
-  
+
   // Data for creation dropdowns
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [products, setProducts] = useState<SanPham[]>([]);
   const [employees, setEmployees] = useState<Employee[]>([]);
-  
+
   // Viewing state
   const [existingOrder, setExistingOrder] = useState<Order | null>(null);
-  
+
   // Form State (Create)
   const [khachHangId, setKhachHangId] = useState<number | ''>('');
   const [nhanVienId, setNhanVienId] = useState<number | ''>('');
@@ -36,7 +36,7 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
   const [thueVat, setThueVat] = useState<number>(0);
   // Cart items
   const [cart, setCart] = useState<(CreateChiTietDonHangDto & { sanPham?: SanPham })[]>([]);
-  
+
   // Form State (Update)
   const [status, setStatus] = useState<string>('cho_thanh_toan');
 
@@ -83,7 +83,7 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
             const me = empList.find(e => e.appUserId === user.id);
             if (me) setNhanVienId(me.id);
           }
-          
+
           setKhachHangId('');
           setChietKhau(0);
           setThueVat(0);
@@ -102,10 +102,10 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
 
   const handleAddToCart = (productId: number) => {
     if (!productId) return;
-    const product = products.find(p => p.id === productId);
-    if (!product) return;
+    const prod = products.find(p => p.id === productId);
+    if (!prod) return;
 
-    if (product.soLuongTon <= 0) {
+    if (prod.soLuongTon <= 0) {
       alert('Sản phẩm này đã hết hàng trong kho!');
       return;
     }
@@ -113,24 +113,24 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
     setCart(prev => {
       const existing = prev.find(item => item.sanPhamId === productId);
       if (existing) {
-        return prev.map(item => item.sanPhamId === productId 
-          ? { ...item, soLuong: item.soLuong + 1 } 
+        return prev.map(item => item.sanPhamId === productId
+          ? { ...item, soLuong: item.soLuong + 1 }
           : item
         );
       }
-      return [...prev, { sanPhamId: productId, soLuong: 1, sanPham: product }];
+      return [...prev, { sanPhamId: productId, soLuong: 1, sanPham: prod }];
     });
   };
 
   const handleChangeQty = (productId: number, qty: number) => {
     if (qty < 1) return;
-    const product = products.find(p => p.id === productId);
-    if (product && qty > product.soLuongTon) {
-      alert(`Chỉ còn ${product.soLuongTon} sản phẩm trong kho!`);
+    const prod = products.find(p => p.id === productId);
+    if (prod && qty > prod.soLuongTon) {
+      alert(`Chỉ còn ${prod.soLuongTon} sản phẩm trong kho!`);
       return;
     }
 
-    setCart(prev => prev.map(item => 
+    setCart(prev => prev.map(item =>
       item.sanPhamId === productId ? { ...item, soLuong: qty } : item
     ));
   };
@@ -175,8 +175,8 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
     } catch (err: any) {
       console.error('Error saving order:', err);
       // Try to parse out the exception message from backend if its a string
-      const errMsg = err.response && typeof err.response.data === 'string' 
-        ? err.response.data 
+      const errMsg = err.response && typeof err.response.data === 'string'
+        ? err.response.data
         : err.message || 'Có lỗi xảy ra khi lưu đơn hàng.';
       setError(errMsg);
     } finally {
@@ -206,9 +206,9 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
 
         <div className="modal-body">
           {error && <div className="alert alert-danger mb-4">{error}</div>}
-          
+
           {loading && !existingOrder && cart.length === 0 ? (
-             <div className="loading-state h-32"><div className="loading-spinner"></div></div>
+            <div className="loading-state h-32"><div className="loading-spinner"></div></div>
           ) : orderId && existingOrder ? (
             /* VIEW & UPDATE STATUS MODE */
             <div className="view-mode">
@@ -254,7 +254,7 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
               <form id="order-form" onSubmit={handleSubmit}>
                 <div className="form-group">
                   <label className="form-label">Cập Nhật Trạng Thái Đơn Hàng</label>
-                  <select 
+                  <select
                     className="form-control"
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
@@ -273,10 +273,10 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
                 {/* Section Left: User & Settings */}
                 <div className="form-section-left">
                   <h4 className="section-title">Thông tin giao dịch</h4>
-                  
+
                   <div className="form-group">
                     <label className="form-label">Khách Hàng *</label>
-                    <select 
+                    <select
                       className="form-control"
                       value={khachHangId}
                       onChange={(e) => setKhachHangId(e.target.value === '' ? '' : Number(e.target.value))}
@@ -291,7 +291,7 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
 
                   <div className="form-group">
                     <label className="form-label">Nhân Viên Bán Hàng *</label>
-                    <select 
+                    <select
                       className="form-control"
                       value={nhanVienId}
                       onChange={(e) => setNhanVienId(e.target.value === '' ? '' : Number(e.target.value))}
@@ -305,12 +305,12 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
                   </div>
 
                   <hr className="divider" />
-                  
+
                   <div className="form-group">
                     <label className="form-label">Chiết khấu (VND)</label>
-                    <input 
-                      type="number" 
-                      className="form-control" 
+                    <input
+                      type="number"
+                      className="form-control"
                       min="0"
                       value={chietKhau}
                       onChange={(e) => setChietKhau(Number(e.target.value))}
@@ -319,9 +319,9 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
 
                   <div className="form-group">
                     <label className="form-label">Phụ thu / Thuế VAT (VND)</label>
-                    <input 
-                      type="number" 
-                      className="form-control" 
+                    <input
+                      type="number"
+                      className="form-control"
                       min="0"
                       value={thueVat}
                       onChange={(e) => setThueVat(Number(e.target.value))}
@@ -351,9 +351,9 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
                 {/* Section Right: Cart */}
                 <div className="form-section-right">
                   <h4 className="section-title">Giỏ Hàng</h4>
-                  
+
                   <div className="product-selector mb-4">
-                    <select 
+                    <select
                       className="form-control"
                       onChange={(e) => {
                         handleAddToCart(Number(e.target.value));
@@ -361,9 +361,9 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
                       }}
                     >
                       <option value="">+ Chọn sản phẩm để chốt đơn...</option>
-                      {products.map(product => (
-                        <option key={product.id} value={product.id} disabled={product.soLuongTon <= 0}>
-                          {product.tenSanPham} (Kho: {product.soLuongTon}) - {new Intl.NumberFormat('vi-VN').format(product.giaBan)} ₫
+                      {products.map(p => (
+                        <option key={p.id} value={p.id} disabled={p.soLuongTon <= 0}>
+                          {p.tenSanPham} (Kho: {p.soLuongTon}) - {new Intl.NumberFormat('vi-VN').format(p.giaBan)} ₫
                         </option>
                       ))}
                     </select>
@@ -389,9 +389,9 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
                               <div className="cart-price">{new Intl.NumberFormat('vi-VN').format(item.sanPham?.giaBan || 0)} ₫</div>
                             </div>
                             <div className="cart-qty-ctrl">
-                              <input 
-                                type="number" 
-                                min="1" 
+                              <input
+                                type="number"
+                                min="1"
                                 className="form-control qty-input"
                                 value={item.soLuong}
                                 onChange={(e) => handleChangeQty(item.sanPhamId, Number(e.target.value))}
