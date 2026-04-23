@@ -102,7 +102,7 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
 
   const handleAddToCart = (productId: number) => {
     if (!productId) return;
-    const prod = products.find(p => p.id === productId);
+    const prod = products.find(product => product.id === productId);
     if (!prod) return;
 
     if (prod.soLuongTon <= 0) {
@@ -124,7 +124,7 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
 
   const handleChangeQty = (productId: number, qty: number) => {
     if (qty < 1) return;
-    const prod = products.find(p => p.id === productId);
+    const prod = products.find(product => product.id === productId);
     if (prod && qty > prod.soLuongTon) {
       alert(`Chỉ còn ${prod.soLuongTon} sản phẩm trong kho!`);
       return;
@@ -361,9 +361,9 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
                       }}
                     >
                       <option value="">+ Chọn sản phẩm để chốt đơn...</option>
-                      {products.map(p => (
-                        <option key={p.id} value={p.id} disabled={p.soLuongTon <= 0}>
-                          {p.tenSanPham} (Kho: {p.soLuongTon}) - {new Intl.NumberFormat('vi-VN').format(p.giaBan)} ₫
+                      {products.map(product => (
+                        <option key={product.id} value={product.id} disabled={product.soLuongTon <= 0}>
+                          {product.tenSanPham} (Kho: {product.soLuongTon}) - {new Intl.NumberFormat('vi-VN').format(product.giaBan)} ₫
                         </option>
                       ))}
                     </select>
