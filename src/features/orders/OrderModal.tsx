@@ -361,7 +361,7 @@ const OrderModal = ({ isOpen, onClose, onSuccess, orderId }: OrderModalProps) =>
                       }}
                     >
                       <option value="">+ Chọn sản phẩm để chốt đơn...</option>
-                      {products.filter(p => true).map(p => (
+                      {products.map(p => (
                         <option key={p.id} value={p.id} disabled={p.soLuongTon <= 0}>
                           {p.tenSanPham} (Kho: {p.soLuongTon}) - {new Intl.NumberFormat('vi-VN').format(p.giaBan)} ₫
                         </option>
