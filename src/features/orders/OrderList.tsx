@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Plus, Eye, Trash2, Search, ShoppingCart, CheckCircle, Clock, XCircle, ChevronLeft, ChevronRight, Printer } from 'lucide-react';
+import { Plus, Eye, Trash2, Search, ShoppingCart, CheckCircle, Clock, ChevronLeft, ChevronRight, Printer } from 'lucide-react';
 import orderService from '../../services/orderService';
 import type { Order } from '../../services/orderService';
 import OrderModal from './OrderModal';

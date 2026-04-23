@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Save, Edit3, PlusSquare } from 'lucide-react';
+import { X, Edit3, PlusSquare } from 'lucide-react';
 import warehouseService from '../../services/warehouseService';
 import type { Warehouse, CreateWarehouseDto, UpdateWarehouseDto } from '../../services/warehouseService';
 import './WarehouseModal.css';

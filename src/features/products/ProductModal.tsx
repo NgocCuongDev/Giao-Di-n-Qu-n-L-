@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Upload, Image as ImageIcon, Tag, Info, Package, DollarSign, Layers } from 'lucide-react';
+import { X, Upload, Image as ImageIcon, Info, Package, DollarSign } from 'lucide-react';
 import { productService, type SanPham } from '../../services/productService';
 import './ProductModal.css';
 

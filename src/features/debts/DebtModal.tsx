@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Save, Edit3, PlusSquare, BookOpen, User } from 'lucide-react';
+import { X, Edit3, BookOpen } from 'lucide-react';
 import debtService from '../../services/debtService';
 import type { Debt, CreateDebtDto, UpdateDebtDto } from '../../services/debtService';
 import customerService from '../../services/customerService';

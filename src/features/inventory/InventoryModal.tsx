@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Save, Edit3, PlusSquare } from 'lucide-react';
+import { X, Edit3, PlusSquare } from 'lucide-react';
 import inventoryService from '../../services/inventoryService';
 import type { StockLevel, Warehouse, CreateStockDto, UpdateStockDto } from '../../services/inventoryService';
 import { productService } from '../../services/productService';

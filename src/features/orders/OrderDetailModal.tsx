@@ -1,4 +1,4 @@
-import { X, Calendar, User, UserCheck, Package, Hash, DollarSign, Tag, Info, Printer } from 'lucide-react';
+import { X, Calendar, User, UserCheck, Package, Hash, DollarSign, Tag, Printer } from 'lucide-react';
 import type { Order } from '../../services/orderService';
 import { printInvoice } from '../../utils/invoicePrinter';
 import './OrderDetailModal.css';
